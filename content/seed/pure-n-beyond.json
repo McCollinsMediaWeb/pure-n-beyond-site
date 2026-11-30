@@ -1,0 +1,280 @@
+{
+ "brand": "pure-n-beyond",
+ "name": "Pure n Beyond",
+ "logo": "/brands/pure-n-beyond/lg_pnb.webp",
+ "logoHeight": 34,
+ "amazonStore": "https://www.amazon.ae/stores/page/DA2F4C15-0202-454E-B7E3-BECADDD22C97",
+ "theme": {
+  "accent": "#E2047C",
+  "accentDark": "#B3035F",
+  "tint": "#FBF3F7",
+  "ink": "#141C6E",
+  "body": "#3E4470",
+  "font": "Outfit",
+  "headingWeight": "600",
+  "radius": 14,
+  "buttonShape": "rounded",
+  "maxWidth": 1160
+ },
+ "contact": {
+  "whatsapp": "971589661171",
+  "whatsappDisplay": "+971 58 966 1171",
+  "email": "",
+  "deliveryNote": "All seven emirates"
+ },
+ "nav": {
+  "show": "yes",
+  "sticky": "yes",
+  "cta": "Stock it",
+  "amazonLabel": "Amazon store"
+ },
+ "footer": {
+  "text": "Pure n Beyond. Cotton buds and cosmetic pads, UAE.",
+  "showAmazon": "yes"
+ },
+ "seo": {
+  "title": "Pure n Beyond | Soft. Safe. Trusted.",
+  "description": "Cotton buds and cosmetic pads made from pure cotton, supplied to pharmacies, baby shops, salons and grocers across the UAE.",
+  "shareImage": ""
+ },
+ "sections": [
+  {
+   "id": "hero",
+   "type": "hero",
+   "visible": true,
+   "background": "tint",
+   "padding": "normal",
+   "align": "left",
+   "inMenu": "no",
+   "layout": "text-left",
+   "tagline": "Soft. Safe. Trusted.",
+   "title": "Cotton buds and cosmetic pads, made from pure cotton",
+   "arabic": "",
+   "lede": "A small range for the parts of the routine where the product has to be right: a baby’s ear, a cleansed face, a steady hand.",
+   "primaryLabel": "Stock Pure n Beyond",
+   "secondaryLabel": "Shop on Amazon",
+   "secondaryLink": "https://www.amazon.ae/stores/page/DA2F4C15-0202-454E-B7E3-BECADDD22C97",
+   "imageHeight": 400,
+   "images": [
+    {
+     "src": "/brands/pure-n-beyond/pb_buds3.webp",
+     "height": 52
+    },
+    {
+     "src": "/brands/pure-n-beyond/pb_round.webp",
+     "height": 88
+    },
+    {
+     "src": "/brands/pure-n-beyond/pb_square.webp",
+     "height": 46
+    }
+   ]
+  },
+  {
+   "id": "facts",
+   "type": "facts",
+   "visible": true,
+   "background": "white",
+   "padding": "compact",
+   "align": "left",
+   "inMenu": "no",
+   "layout": "row",
+   "items": [
+    {
+     "value": "100%",
+     "label": "Cotton heads"
+    },
+    {
+     "value": "4",
+     "label": "Product families"
+    },
+    {
+     "value": "Packs of 3 and 6",
+     "label": "Household multipacks"
+    },
+    {
+     "value": "7",
+     "label": "Emirates supplied"
+    }
+   ]
+  },
+  {
+   "id": "categories",
+   "type": "categories",
+   "visible": true,
+   "background": "white",
+   "padding": "normal",
+   "align": "left",
+   "inMenu": "yes",
+   "anchor": "categories",
+   "menuLabel": "Categories",
+   "layout": "cards",
+   "title": "Four things, done properly",
+   "subtitle": "The range is deliberately short. Everything in it is cotton, and everything is bought on trust rather than on features.",
+   "items": [
+    {
+     "name": "Baby care",
+     "desc": "Safety-tip buds shaped wider than the ear canal.",
+     "image": "",
+     "link": ""
+    },
+    {
+     "name": "Everyday cotton buds",
+     "desc": "Paper stem, pure cotton head, 100 and 200 piece packs.",
+     "image": "/brands/pure-n-beyond/pb_buds200.webp",
+     "link": ""
+    },
+    {
+     "name": "Cosmetic pads",
+     "desc": "Rounds and squares for cleansing and removal.",
+     "image": "/brands/pure-n-beyond/pb_round.webp",
+     "link": ""
+    },
+    {
+     "name": "Multipacks",
+     "desc": "Household packs of three and six.",
+     "image": "/brands/pure-n-beyond/pb_buds6.webp",
+     "link": ""
+    }
+   ]
+  },
+  {
+   "id": "range",
+   "type": "products",
+   "visible": true,
+   "background": "tint",
+   "padding": "normal",
+   "align": "left",
+   "inMenu": "yes",
+   "anchor": "range",
+   "menuLabel": "Range",
+   "layout": "3",
+   "title": "The range",
+   "subtitle": "",
+   "linkLabel": "View on Amazon",
+   "cardStyle": "plain",
+   "note": "",
+   "items": [
+    {
+     "name": "Cotton buds",
+     "size": "200 pieces",
+     "code": "",
+     "image": "/brands/pure-n-beyond/pb_buds200.webp",
+     "link": "https://www.amazon.ae/dp/B0HSSXJWL5"
+    },
+    {
+     "name": "Cotton buds, round thick tips",
+     "size": "3 x 100 pieces",
+     "code": "",
+     "image": "/brands/pure-n-beyond/pb_buds3.webp",
+     "link": "https://www.amazon.ae/dp/B0HSSG92N3"
+    },
+    {
+     "name": "Cotton buds, pack of 6",
+     "size": "6 x 200 pieces",
+     "code": "",
+     "image": "/brands/pure-n-beyond/pb_buds6.webp",
+     "link": "https://www.amazon.ae/dp/B0HSSFWZV6"
+    },
+    {
+     "name": "Round cotton makeup pads",
+     "size": "3 x 80 pads",
+     "code": "",
+     "image": "/brands/pure-n-beyond/pb_round.webp",
+     "link": "https://www.amazon.ae/dp/B0HSVBGW6G"
+    },
+    {
+     "name": "Square cosmetic pads",
+     "size": "100 pads",
+     "code": "",
+     "image": "/brands/pure-n-beyond/pb_square.webp",
+     "link": "https://www.amazon.ae/dp/B0HSSPPQSV"
+    }
+   ]
+  },
+  {
+   "id": "trade",
+   "type": "lists",
+   "visible": true,
+   "background": "white",
+   "padding": "normal",
+   "align": "left",
+   "inMenu": "yes",
+   "anchor": "trade",
+   "menuLabel": "Trade",
+   "layout": "two-column",
+   "title": "For pharmacies, baby shops, salons and grocers",
+   "subtitle": "",
+   "leftTitle": "Stocking",
+   "leftItems": [
+    {
+     "title": "Case quantities",
+     "text": "Priced per case, with the multipacks available separately."
+    },
+    {
+     "title": "Shelf-ready packs",
+     "text": "Sized for a standard pharmacy and grocery shelf."
+    },
+    {
+     "title": "Standing orders",
+     "text": "Fixed monthly delivery so facings do not go empty."
+    }
+   ],
+   "rightTitle": "Trade",
+   "rightItems": [
+    {
+     "title": "Salon supply",
+     "text": "Cosmetic pads in 3 x 80 for treatment rooms."
+    },
+    {
+     "title": "Distributor terms",
+     "text": "Separate pricing for wholesale and distribution."
+    }
+   ]
+  },
+  {
+   "id": "enquiry",
+   "type": "enquiry",
+   "visible": true,
+   "background": "dark",
+   "padding": "normal",
+   "align": "left",
+   "inMenu": "no",
+   "anchor": "enquiry",
+   "layout": "split",
+   "title": "Ask for a quote",
+   "subtitle": "Tell us your shelf space and the packs you want to carry, and we will send case quantities and trade pricing.",
+   "businessTypes": [
+    "Pharmacy",
+    "Baby shop",
+    "Salon or spa",
+    "Supermarket or grocery",
+    "Distributor",
+    "Other"
+   ],
+   "productOptions": [
+    "Baby cotton buds",
+    "Everyday cotton buds",
+    "Cosmetic pads",
+    "Multipacks"
+   ],
+   "volumeUnit": "cases",
+   "buttonLabel": "Send on WhatsApp",
+   "successText": "Thank you. WhatsApp opens in a new tab with your enquiry filled in."
+  },
+  {
+   "id": "amazon",
+   "type": "cta",
+   "visible": true,
+   "background": "white",
+   "padding": "normal",
+   "align": "left",
+   "inMenu": "no",
+   "layout": "boxed",
+   "title": "Buying for home?",
+   "subtitle": "The Pure n Beyond range is on Amazon.ae.",
+   "buttonLabel": "Visit the Amazon store",
+   "buttonLink": "https://www.amazon.ae/stores/page/DA2F4C15-0202-454E-B7E3-BECADDD22C97"
+  }
+ ]
+}
