@@ -1,11 +1,13 @@
 import Site from '@/components/Site';
 import { MAIN } from '@/lib/brands';
-import { getSiteCached } from '@/lib/store';
+import { getSite } from '@/lib/store';
 
-export const revalidate = 3600;
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+export const fetchCache = 'force-no-store';
 
 export async function generateMetadata() {
-  const site = await getSiteCached(MAIN);
+  const site = await getSite(MAIN);
   const img = site.seo?.shareImage;
   return {
     title: site.seo?.title || site.name,
@@ -15,6 +17,6 @@ export async function generateMetadata() {
 }
 
 export default async function Home() {
-  const site = await getSiteCached(MAIN);
+  const site = await getSite(MAIN);
   return <Site site={site} />;
 }

@@ -1,18 +1,15 @@
 import { notFound } from 'next/navigation';
 import Site from '@/components/Site';
-import { BRANDS, isBrand } from '@/lib/brands';
-import { getSiteCached } from '@/lib/store';
+import { isBrand } from '@/lib/brands';
+import { getSite } from '@/lib/store';
 
-export const revalidate = 3600;
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return BRANDS.map((brand) => ({ brand }));
-}
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+export const fetchCache = 'force-no-store';
 
 export async function generateMetadata({ params }) {
   if (!isBrand(params.brand)) return {};
-  const site = await getSiteCached(params.brand);
+  const site = await getSite(params.brand);
   const img = site.seo?.shareImage;
   return {
     title: site.seo?.title || site.name,
@@ -23,6 +20,6 @@ export async function generateMetadata({ params }) {
 
 export default async function BrandPage({ params }) {
   if (!isBrand(params.brand)) notFound();
-  const site = await getSiteCached(params.brand);
+  const site = await getSite(params.brand);
   return <Site site={site} />;
 }

@@ -1,5 +1,6 @@
 {
  "brand": "pure-n-beyond",
+ "seedVersion": 2,
  "name": "Pure n Beyond",
  "logo": "/brands/pure-n-beyond/lg_pnb.webp",
  "logoHeight": 34,
@@ -55,6 +56,8 @@
    "secondaryLabel": "Shop on Amazon",
    "secondaryLink": "https://www.amazon.ae/stores/page/DA2F4C15-0202-454E-B7E3-BECADDD22C97",
    "imageHeight": 400,
+   "bannerDesktop": "/brands/pure-n-beyond/hero-banner-desktop.jpg",
+   "bannerMobile": "/brands/pure-n-beyond/hero-banner-mobile.jpg",
    "images": [
     {
      "src": "/brands/pure-n-beyond/pb_buds3.webp",
@@ -114,26 +117,26 @@
    "items": [
     {
      "name": "Baby care",
-     "desc": "Safety-tip buds shaped wider than the ear canal.",
-     "image": "",
+     "desc": "Soft round tips for gentle care around the outer ear.",
+     "image": "/brands/pure-n-beyond/tiles/baby-care.webp",
      "link": ""
     },
     {
      "name": "Everyday cotton buds",
      "desc": "Paper stem, pure cotton head, 100 and 200 piece packs.",
-     "image": "/brands/pure-n-beyond/pb_buds200.webp",
+     "image": "/brands/pure-n-beyond/tiles/everyday-cotton-buds.webp",
      "link": ""
     },
     {
      "name": "Cosmetic pads",
      "desc": "Rounds and squares for cleansing and removal.",
-     "image": "/brands/pure-n-beyond/pb_round.webp",
+     "image": "/brands/pure-n-beyond/tiles/cosmetic-pads.webp",
      "link": ""
     },
     {
      "name": "Multipacks",
      "desc": "Household packs of three and six.",
-     "image": "/brands/pure-n-beyond/pb_buds6.webp",
+     "image": "/brands/pure-n-beyond/tiles/multipacks.webp",
      "link": ""
     }
    ]
