@@ -31,7 +31,7 @@ function Hero({ s, site, enquiryId }) {
   let picture = null;
   if (hasBanner) {
     const altText = s.bannerAlt || 'Woman using a Pure n Beyond cotton pad, with cotton buds and cosmetic pads on the counter';
-    const { props: { srcSet: mobSrcSet } } = getImageProps({
+    const { props: mobProps } = getImageProps({
       src: mobileSrc,
       alt: altText,
       width: 1747,
@@ -40,6 +40,7 @@ function Hero({ s, site, enquiryId }) {
       unoptimized: true,
       priority: true,
     });
+    const mobSrcSet = mobProps.srcSet || mobProps.src;
     const { props: deskProps } = getImageProps({
       src: desktopSrc,
       alt: altText,
