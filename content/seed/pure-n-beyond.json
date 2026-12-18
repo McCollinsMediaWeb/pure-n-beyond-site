@@ -1,6 +1,6 @@
 {
  "brand": "pure-n-beyond",
- "seedVersion": 2,
+ "seedVersion": 3,
  "name": "Pure n Beyond",
  "logo": "/brands/pure-n-beyond/lg_pnb.webp",
  "logoHeight": 34,
@@ -19,9 +19,9 @@
  },
  "contact": {
   "whatsapp": "971589661171",
-  "whatsappDisplay": "+971 58 966 1171",
+  "whatsappDisplay": "",
   "email": "",
-  "deliveryNote": "All seven emirates"
+  "deliveryNote": ""
  },
  "nav": {
   "show": "yes",
@@ -58,6 +58,7 @@
    "imageHeight": 400,
    "bannerDesktop": "/brands/pure-n-beyond/hero-banner-desktop.jpg",
    "bannerMobile": "/brands/pure-n-beyond/hero-banner-mobile.jpg",
+   "bannerAlt": "Woman using a Pure n Beyond cotton pad, with cotton buds and cosmetic pads on the counter",
    "images": [
     {
      "src": "/brands/pure-n-beyond/pb_buds3.webp",
@@ -111,9 +112,9 @@
    "inMenu": "yes",
    "anchor": "categories",
    "menuLabel": "Categories",
-   "layout": "cards",
-   "title": "Four things, done properly",
-   "subtitle": "The range is deliberately short. Everything in it is cotton, and everything is bought on trust rather than on features.",
+   "layout": "tiles",
+   "title": "Shop by category",
+   "subtitle": "Cotton buds and pads for baby care, make-up removal and everyday use.",
    "items": [
     {
      "name": "Baby care",
@@ -151,7 +152,7 @@
    "inMenu": "yes",
    "anchor": "range",
    "menuLabel": "Range",
-   "layout": "3",
+   "layout": "4",
    "title": "The range",
    "subtitle": "",
    "linkLabel": "View on Amazon",
@@ -159,11 +160,11 @@
    "note": "",
    "items": [
     {
-     "name": "Cotton buds",
-     "size": "200 pieces",
+     "name": "Cotton buds, round thick tips",
+     "size": "100 pieces",
      "code": "",
-     "image": "/brands/pure-n-beyond/pb_buds200.webp",
-     "link": "https://www.amazon.ae/dp/B0HSSXJWL5"
+     "image": "/brands/pure-n-beyond/pb_buds100.webp",
+     "link": "https://www.amazon.ae/stores/page/DA2F4C15-0202-454E-B7E3-BECADDD22C97"
     },
     {
      "name": "Cotton buds, round thick tips",
@@ -173,6 +174,13 @@
      "link": "https://www.amazon.ae/dp/B0HSSG92N3"
     },
     {
+     "name": "Cotton buds",
+     "size": "200 pieces",
+     "code": "",
+     "image": "/brands/pure-n-beyond/pb_buds200.webp",
+     "link": "https://www.amazon.ae/dp/B0HSSXJWL5"
+    },
+    {
      "name": "Cotton buds, pack of 6",
      "size": "6 x 200 pieces",
      "code": "",
@@ -180,11 +188,18 @@
      "link": "https://www.amazon.ae/dp/B0HSSFWZV6"
     },
     {
-     "name": "Round cotton makeup pads",
-     "size": "3 x 80 pads",
+     "name": "Baby cotton buds",
+     "size": "65 pieces",
      "code": "",
-     "image": "/brands/pure-n-beyond/pb_round.webp",
-     "link": "https://www.amazon.ae/dp/B0HSVBGW6G"
+     "image": "/brands/pure-n-beyond/pb_baby65.webp",
+     "link": "https://www.amazon.ae/stores/page/DA2F4C15-0202-454E-B7E3-BECADDD22C97"
+    },
+    {
+     "name": "Baby cotton buds, pack of 6",
+     "size": "6 x 65 pieces",
+     "code": "",
+     "image": "/brands/pure-n-beyond/pb_baby6.webp",
+     "link": "https://www.amazon.ae/stores/page/DA2F4C15-0202-454E-B7E3-BECADDD22C97"
     },
     {
      "name": "Square cosmetic pads",
@@ -192,6 +207,54 @@
      "code": "",
      "image": "/brands/pure-n-beyond/pb_square.webp",
      "link": "https://www.amazon.ae/dp/B0HSSPPQSV"
+    },
+    {
+     "name": "Round cotton makeup pads",
+     "size": "3 x 80 pads",
+     "code": "",
+     "image": "/brands/pure-n-beyond/pb_round.webp",
+     "link": "https://www.amazon.ae/dp/B0HSVBGW6G"
+    }
+   ]
+  },
+  {
+   "id": "about",
+   "type": "about",
+   "visible": true,
+   "background": "tint",
+   "padding": "normal",
+   "align": "left",
+   "inMenu": "yes",
+   "anchor": "about",
+   "menuLabel": "About",
+   "layout": "story",
+   "tagline": "About Pure n Beyond",
+   "title": "Pure n Beyond: soft care, every day",
+   "body": "Some moments call for something gentle: a baby's bath time, a cleansed face at the end of the day, a careful touch-up. Pure n Beyond makes cotton buds and cosmetic pads from pure cotton, so every part of your routine feels soft, safe and simple.",
+   "image": "/brands/pure-n-beyond/about-story.webp",
+   "imageAlt": "Mother and daughter in white bathrobes laughing together in the bathroom",
+   "buttonLabel": "Shop the range",
+   "buttonLink": "#range",
+   "values": [
+    {
+     "icon": "cotton",
+     "title": "Pure cotton",
+     "text": "Soft cotton heads and pads, with nothing harsh in between."
+    },
+    {
+     "icon": "heart",
+     "title": "Gentle on skin",
+     "text": "Made for delicate moments, from baby care to sensitive faces."
+    },
+    {
+     "icon": "shield",
+     "title": "Trusted quality",
+     "text": "The same soft, sturdy feel in every pack you open."
+    },
+    {
+     "icon": "family",
+     "title": "For the whole family",
+     "text": "Everyday care for every routine in the home."
     }
    ]
   },
@@ -262,8 +325,8 @@
     "Multipacks"
    ],
    "volumeUnit": "cases",
-   "buttonLabel": "Send on WhatsApp",
-   "successText": "Thank you. WhatsApp opens in a new tab with your enquiry filled in."
+   "buttonLabel": "Send inquiry",
+   "successText": "Thank you. We will reply with pricing soon."
   },
   {
    "id": "amazon",
