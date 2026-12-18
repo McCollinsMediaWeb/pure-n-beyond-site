@@ -1,10 +1,13 @@
+import Image, { getImageProps } from 'next/image';
+import Link from 'next/link';
 import EnquiryForm from './EnquiryForm';
 import Parallax from './Parallax';
 
 const yes = (v, d = true) => (v === undefined || v === '' ? d : v === 'yes' || v === true);
+const isExternal = (u) => /^https?:\/\//i.test(u || '');
 
 function fontHref(font) {
-  const f = encodeURIComponent(font || 'Inter').replace(/%20/g, '+');
+  const f = encodeURIComponent(font || 'Outfit').replace(/%20/g, '+');
   return `https://fonts.googleapis.com/css2?family=${f}:wght@400;500;600;700&family=Tajawal:wght@500;700&display=swap`;
 }
 
@@ -24,6 +27,38 @@ function Hero({ s, site, enquiryId }) {
   const showImgs = s.layout !== 'text-only' && !hasBanner && imgs.length > 0;
   const desktopSrc = s.bannerDesktop || s.bannerMobile;
   const mobileSrc = s.bannerMobile || s.bannerDesktop;
+
+  let picture = null;
+  if (hasBanner) {
+    const altText = s.bannerAlt || 'Woman using a Pure n Beyond cotton pad, with cotton buds and cosmetic pads on the counter';
+    const { props: { srcSet: mobSrcSet } } = getImageProps({
+      src: mobileSrc,
+      alt: altText,
+      width: 1747,
+      height: 1536,
+      sizes: '100vw',
+      unoptimized: true,
+      priority: true,
+    });
+    const { props: deskProps } = getImageProps({
+      src: desktopSrc,
+      alt: altText,
+      width: 3360,
+      height: 1536,
+      sizes: '100vw',
+      unoptimized: true,
+      priority: true,
+    });
+    picture = (
+      <picture>
+        {s.bannerMobile && s.bannerDesktop ? (
+          <source media="(max-width: 899px)" srcSet={mobSrcSet} />
+        ) : null}
+        <img {...deskProps} alt={altText} style={undefined} />
+      </picture>
+    );
+  }
+
   return (
     <div className={`wrap hero hero-${s.layout || 'text-left'}${hasBanner ? ' hero-has-banner' : ''}`}>
       <div className="ht">
@@ -32,21 +67,14 @@ function Hero({ s, site, enquiryId }) {
         {s.arabic ? <p className="ar" lang="ar" dir="rtl">{s.arabic}</p> : null}
         {s.lede ? <p className="sub lede">{s.lede}</p> : null}
         <div className="btns">
-          {s.primaryLabel ? <a className="btn btn-a" href={`#${enquiryId}`}>{s.primaryLabel}</a> : null}
+          {s.primaryLabel ? <Link className="btn btn-a" href={`#${enquiryId}`}>{s.primaryLabel}</Link> : null}
           {s.secondaryLabel ? (
             <a className="btn btn-o" href={s.secondaryLink || site.amazonStore || '#'} target="_blank" rel="noopener">{s.secondaryLabel}</a>
           ) : null}
         </div>
       </div>
       {hasBanner ? (
-        <div className="hero-banner">
-          <picture>
-            {s.bannerMobile && s.bannerDesktop ? (
-              <source media="(max-width: 899px)" srcSet={mobileSrc} />
-            ) : null}
-            <img src={desktopSrc} alt={s.title || site.name || ''} />
-          </picture>
-        </div>
+        <div className="hero-banner">{picture}</div>
       ) : showImgs ? (
         <div className="shelf" style={{ height: `clamp(240px, 36vw, ${Number(s.imageHeight) || 440}px)` }}>
           {imgs.map((im, i) => (
@@ -74,21 +102,35 @@ function Facts({ s }) {
 }
 
 function Categories({ s }) {
+  const isTiles = s.layout === 'tiles' || s.layout === 'cards';
   return (
     <div className="wrap">
       <Head s={s} />
-      <div className={`cg cg-${s.layout || 'cards'}`}>
+      <div className={`cg cg-${s.layout || 'tiles'}`}>
         {(s.items || []).map((c, i) => {
           const inner = (
             <>
-              {s.layout !== 'text' ? (c.image ? <img src={c.image} alt={c.name || ''} loading="lazy" /> : <span className="ph" aria-hidden="true">{(c.name || '').slice(0, 1)}</span>) : null}
-              <div><b>{c.name}</b>{c.desc ? <span>{c.desc}</span> : null}</div>
+              {s.layout !== 'text' ? (
+                c.image ? (
+                  <Image
+                    src={c.image}
+                    alt={c.name || ''}
+                    width={isTiles ? 1600 : 120}
+                    height={isTiles ? 1200 : 120}
+                    unoptimized
+                  />
+                ) : (
+                  <span className="ph" aria-hidden="true">{(c.name || '').slice(0, 1)}</span>
+                )
+              ) : null}
+              <div className="cat-b"><b>{c.name}</b>{c.desc ? <span>{c.desc}</span> : null}</div>
             </>
           );
-          return c.link ? (
+          if (!c.link) return <div className="cat" key={i}>{inner}</div>;
+          return isExternal(c.link) ? (
             <a className="cat" key={i} href={c.link} target="_blank" rel="noopener">{inner}</a>
           ) : (
-            <div className="cat" key={i}>{inner}</div>
+            <Link className="cat" key={i} href={c.link}>{inner}</Link>
           );
         })}
       </div>
@@ -102,8 +144,19 @@ function Products({ s }) {
       <Head s={s} />
       <div className={`rg card-${s.cardStyle || 'plain'}`} style={{ '--cols': s.layout || '4' }}>
         {(s.items || []).map((p, i) => (
-          <a className="card" key={i} href={p.link || '#'} target={p.link ? '_blank' : undefined} rel="noopener">
-            <div className="shot">{p.image ? <img src={p.image} alt={p.name} loading="lazy" /> : null}<i /></div>
+          <a className="card" key={i} href={p.link || '#'} target={p.link ? '_blank' : undefined} rel={p.link ? 'noopener' : undefined}>
+            <div className="shot">
+              {p.image ? (
+                <Image
+                  src={p.image}
+                  alt={p.name || ''}
+                  width={600}
+                  height={450}
+                  unoptimized
+                />
+              ) : null}
+              <i />
+            </div>
             {p.code ? <small className="code">{p.code}</small> : null}
             <b>{p.name}</b>
             {p.size ? <span>{p.size}</span> : null}
@@ -112,6 +165,81 @@ function Products({ s }) {
         ))}
       </div>
       {s.note ? <p className="note">{s.note}</p> : null}
+    </div>
+  );
+}
+
+const VALUE_ICONS = {
+  cotton: (
+    <svg viewBox="0 0 48 48" stroke="currentColor" fill="none" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="24" cy="20" r="7" />
+      <circle cx="15" cy="25" r="6" />
+      <circle cx="33" cy="25" r="6" />
+      <circle cx="24" cy="29" r="6" />
+      <path d="M24 35v9M19 44h10" />
+    </svg>
+  ),
+  heart: (
+    <svg viewBox="0 0 48 48" stroke="currentColor" fill="none" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M24 41s-14-8.5-14-19a8 8 0 0 1 14-5 8 8 0 0 1 14 5c0 10.5-14 19-14 19z" />
+    </svg>
+  ),
+  shield: (
+    <svg viewBox="0 0 48 48" stroke="currentColor" fill="none" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M24 5l15 6v11c0 10-6.5 17-15 21C15.5 39 9 32 9 22V11z" />
+      <path d="M17 24l5 5 9-10" />
+    </svg>
+  ),
+  family: (
+    <svg viewBox="0 0 48 48" stroke="currentColor" fill="none" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="17" cy="15" r="5" />
+      <circle cx="32" cy="18" r="4" />
+      <path d="M8 40v-6a9 9 0 0 1 18 0v6M26 40v-4a6 6 0 0 1 12 0v4" />
+    </svg>
+  ),
+};
+
+function About({ s }) {
+  const buttonHref = s.buttonLink || '#range';
+  const ext = isExternal(buttonHref);
+  return (
+    <div className="wrap">
+      <div className="pnb-story">
+        {s.image ? (
+          <div className="ps-img">
+            <Image
+              src={s.image}
+              alt={s.imageAlt || s.title || ''}
+              width={1400}
+              height={1048}
+              unoptimized
+            />
+          </div>
+        ) : null}
+        <div className="ps-txt">
+          {s.tagline ? <p className="tag">{s.tagline}</p> : null}
+          {s.title ? <h2>{s.title}</h2> : null}
+          {s.body ? <p>{s.body}</p> : null}
+          {s.buttonLabel ? (
+            ext ? (
+              <a className="btn btn-a" href={buttonHref} target="_blank" rel="noopener">{s.buttonLabel}</a>
+            ) : (
+              <Link className="btn btn-a" href={buttonHref}>{s.buttonLabel}</Link>
+            )
+          ) : null}
+        </div>
+      </div>
+      {(s.values || []).length ? (
+        <div className="pnb-vals">
+          {s.values.map((v, i) => (
+            <div className="pv" key={i}>
+              <span className="pi">{VALUE_ICONS[v.icon] || VALUE_ICONS.cotton}</span>
+              <b>{v.title}</b>
+              {v.text ? <p>{v.text}</p> : null}
+            </div>
+          ))}
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -185,29 +313,47 @@ function Cta({ s, site }) {
 }
 
 function Enquiry({ s, site }) {
+  const c = site.contact || {};
+  const hasContact = Boolean(c.whatsappDisplay || c.email || c.deliveryNote);
   return (
     <div className={`wrap enq enq-${s.layout || 'split'}`}>
       <div>
         <h2>{s.title}</h2>
         {s.subtitle ? <p className="sub">{s.subtitle}</p> : null}
-        <div className="contact">
-          {site.contact?.whatsappDisplay ? <div><b>WhatsApp</b><span>{site.contact.whatsappDisplay}</span></div> : null}
-          {site.contact?.email ? <div><b>Email</b><span>{site.contact.email}</span></div> : null}
-          {site.contact?.deliveryNote ? <div><b>Delivery</b><span>{site.contact.deliveryNote}</span></div> : null}
-        </div>
+        {hasContact ? (
+          <div className="contact">
+            {c.whatsappDisplay ? <div><b>WhatsApp</b><span>{c.whatsappDisplay}</span></div> : null}
+            {c.email ? <div><b>Email</b><span>{c.email}</span></div> : null}
+            {c.deliveryNote ? <div><b>Delivery</b><span>{c.deliveryNote}</span></div> : null}
+          </div>
+        ) : null}
       </div>
-      <EnquiryForm brand={site.brand} brandName={site.name} whatsapp={site.contact?.whatsapp} section={s} />
+      <EnquiryForm brand={site.brand} brandName={site.name} whatsapp={c.whatsapp} section={s} />
     </div>
   );
 }
 
-const RENDER = { hero: Hero, facts: Facts, categories: Categories, products: Products, lists: Lists, text: Text, table: Table, cta: Cta, enquiry: Enquiry };
+const RENDER = {
+  hero: Hero,
+  facts: Facts,
+  categories: Categories,
+  products: Products,
+  about: About,
+  lists: Lists,
+  text: Text,
+  table: Table,
+  cta: Cta,
+  enquiry: Enquiry,
+};
 
 export default function Site({ site, preview = false }) {
   const t = site.theme || {};
+  const fontStack = t.font && t.font !== 'Outfit'
+    ? `'${t.font}', var(--font-outfit), system-ui, sans-serif`
+    : "var(--font-outfit), 'Outfit', system-ui, sans-serif";
   const style = {
     '--a': t.accent, '--a2': t.accentDark, '--tint': t.tint, '--ink': t.ink, '--body': t.body,
-    '--f': `'${t.font || 'Inter'}', system-ui, sans-serif`, '--hw': t.headingWeight || 700,
+    '--f': fontStack, '--hw': t.headingWeight || 700,
     '--r': `${Number(t.radius ?? 18)}px`,
     '--btnr': t.buttonShape === 'square' ? '3px' : t.buttonShape === 'rounded' ? '10px' : '999px',
     '--max': `${Number(t.maxWidth) || 1200}px`,
@@ -219,17 +365,29 @@ export default function Site({ site, preview = false }) {
   const nav = site.nav || {};
   return (
     <div className="site" style={style}>
-      <link rel="stylesheet" href={fontHref(t.font)} />
+      {t.font && t.font !== 'Outfit' ? <link rel="stylesheet" href={fontHref(t.font)} /> : null}
       {yes(nav.show) ? (
         <nav className={`nav ${yes(nav.sticky) ? 'sticky' : ''}`}>
           <div className="wrap nv">
-            <a href="#top" aria-label={site.name}>
-              {site.logo ? <img src={site.logo} alt={site.name} style={{ height: `${site.logoHeight || 36}px` }} /> : <b className="wordmark">{site.name}</b>}
-            </a>
+            <Link href="#top" aria-label={site.name}>
+              {site.logo ? (
+                <Image
+                  src={site.logo}
+                  alt={site.name}
+                  width={368}
+                  height={79}
+                  style={{ height: `${site.logoHeight || 36}px`, width: 'auto' }}
+                  unoptimized
+                  priority
+                />
+              ) : (
+                <b className="wordmark">{site.name}</b>
+              )}
+            </Link>
             <div className="nl">
-              {menu.map((m) => (<a key={m.id} href={`#${m.anchor}`}>{m.menuLabel || m.title || m.anchor}</a>))}
+              {menu.map((m) => (<Link key={m.id} href={`#${m.anchor}`}>{m.menuLabel || m.title || m.anchor}</Link>))}
               {nav.amazonLabel && site.amazonStore ? <a href={site.amazonStore} target="_blank" rel="noopener">{nav.amazonLabel}</a> : null}
-              {nav.cta ? <a className="btn btn-a" href={`#${enquiryId}`}>{nav.cta}</a> : null}
+              {nav.cta ? <Link className="btn btn-a" href={`#${enquiryId}`}>{nav.cta}</Link> : null}
             </div>
           </div>
         </nav>
@@ -248,10 +406,20 @@ export default function Site({ site, preview = false }) {
       </main>
       <footer className="foot">
         <div className="wrap ft">
-          {site.logo ? <img src={site.logo} alt={site.name} style={{ height: `${Math.max(20, (site.logoHeight || 36) - 6)}px` }} /> : <b>{site.name}</b>}
+          {site.logo ? (
+            <Image
+              src={site.logo}
+              alt={site.name}
+              width={368}
+              height={79}
+              style={{ height: `${Math.max(20, (site.logoHeight || 36) - 6)}px`, width: 'auto' }}
+              unoptimized
+            />
+          ) : (
+            <b>{site.name}</b>
+          )}
           {site.footer?.text ? <span>{site.footer.text}</span> : null}
           {yes(site.footer?.showAmazon) && site.amazonStore ? <a href={site.amazonStore} target="_blank" rel="noopener">Amazon.ae store</a> : null}
-          {site.contact?.whatsappDisplay ? <span>WhatsApp {site.contact.whatsappDisplay}</span> : null}
         </div>
       </footer>
       {!preview ? <Parallax /> : null}
